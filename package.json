@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node dev.js",
     "build": "node node_modules/vite/bin/vite.js build",
+    "build:demo": "node build-demo.js",
     "start": "node server/index.js",
     "db:migrate": "node server/src/db/migrate.js",
     "db:seed": "node server/src/db/seed.js",

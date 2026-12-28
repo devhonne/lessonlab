@@ -6,7 +6,18 @@ export class ApiError extends Error {
   }
 }
 
-export async function api(path, { method = 'GET', body, token, raw } = {}) {
+export const isDemo = import.meta.env.VITE_DEMO === 'true';
+
+export async function api(path, options = {}) {
+  // The GitHub Pages demo has no server, so the browser answers instead.
+  if (import.meta.env.VITE_DEMO === 'true') {
+    const { demoApi } = await import('../demo/backend.js');
+    return demoApi(path, options);
+  }
+  return callServer(path, options);
+}
+
+async function callServer(path, { method = 'GET', body, token, raw }) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (raw) headers['Content-Type'] = 'application/octet-stream';
@@ -23,7 +34,9 @@ export async function api(path, { method = 'GET', body, token, raw } = {}) {
   return data;
 }
 
+export const joinLink = (code) => new URL(isDemo ? `learn.html?code=${code}` : `join/${code}`, document.baseURI).href;
+
 export function goToLogin() {
   const back = location.pathname + location.search;
-  location.href = `/library.html?next=${encodeURIComponent(back)}`;
+  location.href = `library.html?next=${encodeURIComponent(back)}`;
 }

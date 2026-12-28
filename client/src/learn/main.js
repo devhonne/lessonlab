@@ -108,6 +108,7 @@ function watchActivity(clock) {
 }
 
 function preview() {
+  document.querySelector('.demo-note')?.remove();
   addEventListener('message', ({ source, origin, data }) => {
     if (source !== parent || origin !== location.origin || !data?.preview) return;
     const { preview: lesson } = data;
@@ -139,7 +140,7 @@ async function start() {
       if (!record) {
         const missing = error.status === 404;
         return showMessage(missing ? 'We could not find that lesson' : 'This lesson did not load', missing ? 'Check the code with your teacher.' : 'Connect to the internet and open it once. After that it works offline.',
-          h('a', { class: 'button', href: missing ? '/' : location.href }, missing ? 'Enter another code' : 'Try again'));
+          h('a', { class: 'button', href: missing ? './' : location.href }, missing ? 'Enter another code' : 'Try again'));
       }
     }
   }

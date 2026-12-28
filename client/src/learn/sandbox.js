@@ -11,7 +11,7 @@ export function loadSandbox() {
   frame.title = 'Code runner';
   frame.hidden = true;
   ready = new Promise((resolve) => { frame.addEventListener('load', resolve, { once: true }); });
-  frame.src = '/sandbox.html';
+  frame.src = 'sandbox.html';
   document.body.append(frame);
   return ready;
 }

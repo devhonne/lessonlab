@@ -1,7 +1,7 @@
 import '../styles/base.css';
 import '../styles/builder.css';
 import { BLOCK_NAMES, SUBJECTS, blockTitle, copyBlock, createBlock, publishProblems } from '../../../shared/blocks.js';
-import { api, goToLogin } from '../shared/api.js';
+import { api, goToLogin, joinLink } from '../shared/api.js';
 import { announce, askDialog, h } from '../shared/dom.js';
 import { createAutosave } from './autosave.js';
 import { enableDrag } from './drag.js';
@@ -125,7 +125,7 @@ function startBuilder(loaded) {
     try {
       if (!await autosave.saveNow()) return;
       const { version } = await api(`/lessons/${id}/publish`, { method: 'POST' });
-      const link = `${location.origin}/join/${joinCode}`;
+      const link = joinLink(joinCode);
       const answer = await askDialog({
         title: `Version ${version.number} is live`,
         body: h('div', { class: 'stack' }, h('p', {}, 'Students can open this link or type the code.'), h('p', { class: 'share-link' }, link), h('p', { class: 'join-code' }, joinCode)),
@@ -149,7 +149,7 @@ function startBuilder(loaded) {
     if (answer === 'copy') {
       try {
         const { lesson } = await api('/lessons', { method: 'POST', body: { ...store.lesson, title: `${store.lesson.title} (my copy)`.slice(0, 120) } });
-        location.href = `/builder.html?id=${lesson.id}`;
+        location.href = `builder.html?id=${lesson.id}`;
       } catch (error) { problems.replaceChildren(h('p', { class: 'error' }, error.message)); }
     } else if (answer === 'load') location.reload();
   }
@@ -157,7 +157,7 @@ function startBuilder(loaded) {
   const publishButton = h('button', { class: 'button', onclick: publish }, 'Publish');
   app.replaceChildren(
     h('header', { class: 'builder-head' },
-      h('a', { class: 'brand', href: '/library.html' }, 'LessonLab'),
+      h('a', { class: 'brand', href: 'library.html' }, 'LessonLab'),
       h('div', { class: 'title-row' }, titleBox, subjectBox),
       h('div', { class: 'row builder-actions' }, status, undo, redo,
         h('button', { class: 'button quiet', onclick: () => openPreview(store.lesson) }, 'Preview'), publishButton)),
@@ -187,7 +187,7 @@ async function load() {
     startBuilder(lesson);
   } catch (error) {
     if (error.status === 401) return goToLogin();
-    app.replaceChildren(h('main', { class: 'login' }, h('h1', {}, 'This lesson did not open'), h('p', {}, error.message), h('a', { class: 'button', href: '/library.html' }, 'Back to your lessons')));
+    app.replaceChildren(h('main', { class: 'login' }, h('h1', {}, 'This lesson did not open'), h('p', {}, error.message), h('a', { class: 'button', href: 'library.html' }, 'Back to your lessons')));
   }
 }
 load();

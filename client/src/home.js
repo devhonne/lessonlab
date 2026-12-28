@@ -20,5 +20,5 @@ describe(3);
 document.querySelector('#join-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const code = new FormData(event.target).get('code').trim().toUpperCase();
-  location.href = `/learn.html?code=${encodeURIComponent(code)}`;
+  location.href = `learn.html?code=${encodeURIComponent(code)}`;
 });

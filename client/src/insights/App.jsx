@@ -13,8 +13,8 @@ export default function App({ id }) {
   return (
     <>
       <header className="site-head">
-        <a className="brand" href="/library.html">LessonLab</a>
-        <a className="button quiet" href={`/builder.html?id=${id}`}>Edit lesson</a>
+        <a className="brand" href="library.html">LessonLab</a>
+        <a className="button quiet" href={`builder.html?id=${id}`}>Edit lesson</a>
       </header>
       <main className="insights" data-subject={data?.subject}>
         {error && <><h1>The map did not load</h1><p className="error">{error.message}</p></>}

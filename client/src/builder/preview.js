@@ -5,7 +5,7 @@ const SIZES = [['Phone', 375], ['Tablet', 768], ['Laptop', 1280]];
 // An iframe has its own width, so the lesson's real media queries apply.
 export function openPreview(lesson) {
   let width = 375;
-  const frame = h('iframe', { src: '/learn.html?preview=1', title: 'Lesson preview' });
+  const frame = h('iframe', { src: 'learn.html?preview=1', title: 'Lesson preview' });
   const stage = h('div', { class: 'preview-stage' }, frame);
   const buttons = SIZES.map(([name, size]) => h('button', { class: 'segment', type: 'button', onclick: () => { width = size; resize(); } }, `${name} ${size}`));
 

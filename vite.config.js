@@ -5,11 +5,20 @@ import { defineConfig } from 'vite';
 const page = (name) => resolve(import.meta.dirname, 'client', `${name}.html`);
 const server = `http://localhost:${process.env.PORT || 3000}`;
 
+const demo = process.env.VITE_DEMO === 'true';
+const demoNote = {
+  name: 'demo-note',
+  transformIndexHtml: (html) => (demo
+    ? html.replace('<body>', '<body>\n  <aside class="demo-note" aria-label="About this demo">Demo version. Your changes and results stay in this browser.</aside>')
+    : html),
+};
+
 export default defineConfig({
+  base: demo ? '/lessonlab/' : '/',
   root: 'client',
-  plugins: [react()],
+  plugins: [react(), demoNote],
   build: {
-    outDir: '../dist',
+    outDir: demo ? '../dist-demo' : '../dist',
     emptyOutDir: true,
     // Inlined fonts would be blocked by the Content Security Policy.
     assetsInlineLimit: 0,

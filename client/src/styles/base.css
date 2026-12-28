@@ -67,6 +67,8 @@ input[type='file'] { border: 0; padding: 0.5rem 0; max-width: 100%; }
 .dialog::backdrop { background: rgb(17 17 17 / 45%); }
 .dialog form { display: grid; gap: 1.1rem; }
 
+.demo-note { padding: 0.55rem clamp(1rem, 4vw, 3rem); background: var(--ink); color: var(--paper); font-size: 0.92rem; }
+
 .ruler { --at: 0.5; position: relative; height: 190px; touch-action: pan-y; cursor: ew-resize; user-select: none; }
 .ruler-track { position: absolute; inset: 24px 0 0; border-bottom: 1px solid var(--ink); }
 .ruler-tick, .ruler-mark { position: absolute; bottom: 0; left: calc(var(--at) * 100%); translate: -50% 0; width: 1px; height: 14px; background: #8a8a8a; }

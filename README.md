@@ -9,6 +9,8 @@
 [![React](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)](https://react.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
+**[Try the live demo](https://devhonne.github.io/lessonlab/)**
+
 [Overview](#overview) •
 [How it works](#how-it-works) •
 [Quick start](#quick-start) •
@@ -24,6 +26,7 @@
 ## Table of contents
 
 - [Overview](#overview)
+- [Live demo](#live-demo)
 - [How it works](#how-it-works)
 - [Quick start](#quick-start)
 - [Usage](#usage)
@@ -49,6 +52,14 @@ A completion rate tells a teacher that students left a lesson. It does not show 
   <img src="docs/images/builder-laptop.png" width="62%" alt="The lesson builder with a text block selected">
   <img src="docs/images/lesson-phone.png" width="24%" alt="A multiple choice question on a phone">
 </p>
+
+---
+
+## Live demo
+
+**[devhonne.github.io/lessonlab](https://devhonne.github.io/lessonlab/)**
+
+GitHub Pages cannot run a server, so the demo keeps its data in your browser. It uses the same pages, answer checks and scoring as the full app. A lesson made there can be opened only in the same browser, and there is no login. Choose **Reset demo** to start again.
 
 ---
 
@@ -130,6 +141,7 @@ Open `http://localhost:3000`, choose **Teacher login**, and use the email and pa
 |---|---|
 | `npm run dev` | Starts the server and live-reloading pages at `http://localhost:5173` |
 | `npm run build` | Builds the pages into `dist/` |
+| `npm run build:demo` | Builds the GitHub Pages version into `dist-demo/` |
 | `npm start` | Runs the built app at `http://localhost:3000` |
 | `npm run db:migrate` | Updates the database tables |
 | `npm run db:seed` | Adds a demo teacher, three lessons and sample results |
@@ -156,6 +168,7 @@ LessonLab/
 │       ├── builder/       store, drag, autosave, preview
 │       ├── learn/         lesson, time tracking, offline queue
 │       ├── insights/      confusion map in React
+│       ├── demo/          stands in for the server on GitHub Pages
 │       ├── library/       login and lesson list
 │       ├── shared/        helpers used by several pages
 │       └── styles/
@@ -178,6 +191,7 @@ LessonLab/
 | Path | What it contains |
 |---|---|
 | `dist/` | The built pages |
+| `dist-demo/` | The GitHub Pages version |
 | `data/` | The local database and uploaded images |
 | `test-results/` | Screenshots and details from browser tests |
 
