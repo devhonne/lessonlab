@@ -1,0 +1,46 @@
+:root { --reading: 1; }
+[data-contrast] { --muted: #111; --line: #111; }
+[data-contrast] .choice, [data-contrast] .order-list li { border-width: 2px; }
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+.learn-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 0 clamp(1rem, 4vw, 2rem); position: relative; }
+.learn-title { font: 450 1.1rem/1.2 var(--font-display); }
+.settings summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.settings-panel { position: absolute; right: 1rem; top: 52px; z-index: 5; display: grid; gap: 0.75rem; padding: 1rem; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); }
+.settings fieldset { border: 0; padding: 0; margin: 0; }
+.settings legend { font-weight: 550; }
+.settings label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.settings input[type='checkbox'] { min-height: 0; width: 22px; height: 22px; accent-color: var(--ink); }
+.progress { height: 10px; border-block: 1px solid var(--ink); }
+.progress span { display: block; height: 100%; background: var(--subject); }
+.learn { flex: 1; width: min(42rem, 100%); margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2rem) 2rem; font-size: calc(1.12rem * var(--reading)); }
+.learn-meta { display: flex; justify-content: space-between; align-items: center; min-height: 44px; color: var(--muted); font-size: 1rem; }
+.learn-block { display: grid; gap: 1.25rem; padding-top: clamp(0.5rem, 4vh, 3rem); }
+.learn-block h1 { font-size: calc(clamp(1.8rem, 5vw, 2.8rem) * var(--reading)); overflow-wrap: anywhere; }
+.learn-block h1:focus { outline: 0; box-shadow: none; }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.lesson-image { border-radius: var(--radius); }
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+summary { cursor: pointer; }
+.choices { border: 0; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.6rem; }
+.choice { display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.6rem 1rem; border: 1px solid #858585; border-radius: var(--radius); cursor: pointer; }
+.choice:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sentence { margin-bottom: 1.25rem; font: 420 calc(1.5rem * var(--reading))/1.9 var(--font-display); }
+.sentence input { width: min(12rem, 100%); font-family: var(--font-body); font-size: 0.8em; }
+.order-list { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+.order-list li { display: flex; align-items: center; gap: 0.4rem; min-height: 56px; padding: 0.3rem 0.4rem 0.3rem 1rem; border: 1px solid #858585; border-radius: var(--radius); }
+.order-list span { flex: 1; }
+.order-list button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.25rem; }
+.code-box { width: 100%; padding: 1rem; border: 1px solid var(--ink); border-radius: var(--radius); font: 0.95rem/1.55 var(--font-mono); resize: vertical; margin-bottom: 0.75rem; }
+.feedback { min-height: 3rem; }
+.feedback.right, .feedback.wrong { padding: 0.9rem 1rem; border: 2px solid var(--good); border-radius: var(--radius); }
+.feedback.wrong { border-color: var(--bad); }
+.feedback.right strong { color: var(--good); }
+.feedback.wrong strong { color: var(--bad); }
+.feedback p { overflow-wrap: anywhere; }
+.learn-foot { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 64px; padding: 0.6rem clamp(1rem, 4vw, 2rem); background: var(--paper); border-top: 1px solid var(--line); }
+.sync-status { color: var(--muted); font-size: 0.9rem; }
+.learn-nav { display: flex; gap: 0.5rem; }
+.start, .finish, .message { flex: 1; width: min(38rem, 100%); margin: 0 auto; padding: clamp(2rem, 8vh, 5rem) 1rem; display: grid; align-content: start; justify-items: start; gap: 1.5rem; }
+.start .shape, .finish .shape { width: 7rem; height: 7rem; padding: 1.2rem; background: var(--subject); }
+.start form { width: min(24rem, 100%); }
+@media (max-width: 480px) { .learn-foot { flex-direction: column; align-items: stretch; gap: 0.3rem; } .learn-nav .button { flex: 1; } .sync-status { text-align: center; } }
