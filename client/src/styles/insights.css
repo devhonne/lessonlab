@@ -1,0 +1,25 @@
+.insights { padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 4vw, 3rem) 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 80rem; margin: 0 auto; }
+.insights-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.insights-head h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 0.4rem; }
+.insights-head .tag { color: var(--ink); margin-left: 0.5rem; }
+.map { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.map-detail { display: grid; grid-template-columns: 1.4fr 1fr; min-height: 15rem; border: 1px solid var(--ink); }
+.shown-block { padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; align-content: start; gap: 0.9rem; min-width: 0; }
+.kind { font-weight: 550; }
+.block-text, .shown-block pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.shown-block pre { font: 0.92rem/1.5 var(--font-mono); }
+.answers { display: grid; gap: 0.35rem; }
+.answers.numbered { list-style: decimal; padding-left: 1.4rem; }
+.why { background: var(--subject); border-left: 1px solid var(--ink); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; align-content: start; gap: 1rem; }
+.score-text { font: 420 1.4rem/1.2 var(--font-display); }
+.score-text strong { display: block; font-size: 4rem; font-weight: 420; line-height: 0.95; letter-spacing: -0.04em; }
+.why ul { display: grid; gap: 0.4rem; }
+.why li { border-top: 1px solid var(--ink); padding-top: 0.4rem; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+thead th { border-color: var(--ink); font-weight: 600; white-space: nowrap; }
+tbody th { min-width: 13rem; }
+tr.edited { background: color-mix(in srgb, var(--subject) 18%, white); }
+@media (max-width: 760px) { .map-detail { grid-template-columns: 1fr; } .why { border-left: 0; border-top: 1px solid var(--ink); } }
