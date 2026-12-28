@@ -1,0 +1,1 @@
+function e(e,t=Math.random){let n=Math.min(6e4,1e3*2**Math.max(0,e-1));return Math.round(n*(.75+t()*.25))}export{e as t};

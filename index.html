@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build interactive lessons and see where students get stuck.">
+  <title>LessonLab: see where students get stuck</title>
+  <link rel="icon" href="/lessonlab/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/lessonlab/manifest.webmanifest">
+  <script type="module" crossorigin src="/lessonlab/assets/index-BK5rmEQ5.js"></script>
+  <link rel="modulepreload" crossorigin href="/lessonlab/assets/dom-Cnr-773T.js">
+  <link rel="modulepreload" crossorigin href="/lessonlab/assets/ruler-DM24OSoQ.js">
+  <link rel="stylesheet" crossorigin href="/lessonlab/assets/dom-DwOOaZoi.css">
+  <link rel="stylesheet" crossorigin href="/lessonlab/assets/index-C-EDFXYG.css">
+</head>
+<body>
+  <aside class="demo-note" aria-label="About this demo">Demo version. Your changes and results stay in this browser.</aside>
+  <header class="site-head">
+    <a class="brand" href="./">LessonLab</a>
+    <a class="button quiet" href="library.html">Teacher login</a>
+  </header>
+  <main class="home">
+    <section class="home-hero">
+      <h1>See where your lesson loses people.</h1>
+      <p class="lead">Build an interactive lesson, share a link, and find the exact part students struggled with.</p>
+      <a class="button" href="library.html">Build a lesson</a>
+    </section>
+    <section class="home-map" aria-labelledby="map-title">
+      <div class="home-map-head">
+        <h2 id="map-title">Drag along the lesson</h2>
+        <span class="tag">Sample data</span>
+      </div>
+      <div id="home-ruler"></div>
+      <p id="home-reading" class="home-reading" aria-live="polite"></p>
+    </section>
+    <section class="home-join">
+      <h2>Have a lesson code?</h2>
+      <form id="join-form" class="join-form">
+        <label for="join-code">Lesson code</label>
+        <div class="row">
+          <input id="join-code" name="code" maxlength="6" autocomplete="off" autocapitalize="characters" required>
+          <button class="button">Open lesson</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
