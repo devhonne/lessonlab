@@ -37,7 +37,8 @@ const event = (block, type, payload = {}, sequence = 0) => ({ id: randomUUID(), 
 
 beforeAll(async () => {
   dataDir = await mkdtemp(path.join(tmpdir(), 'lessonlab-'));
-  db = await openDb();
+  // Set TEST_DATABASE_URL to an empty database to run these on real PostgreSQL.
+  db = await openDb({ url: process.env.TEST_DATABASE_URL });
   await migrate(db);
   app = createApp({ db, config: { production: false, origin: '', dataDir, rateLimits: false } });
   ana = await teacher('ana@example.test');
@@ -152,7 +153,9 @@ describe('uploads', () => {
     const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(20)]);
     const res = await ana.post('/api/uploads').set('Content-Type', 'image/png').send(png).expect(201);
     expect(res.body.url).toMatch(/^\/uploads\/[\w-]+\.png$/);
-    await request(app).get(res.body.url).expect(200);
+    const image = await request(app).get(res.body.url).expect(200).expect('Content-Type', 'image/png');
+    expect(image.body.equals(png)).toBe(true);
+    await request(app).get('/uploads/missing.png').expect(404);
     await ana.post('/api/uploads').set('Content-Type', 'image/png').send(Buffer.from('<svg onload=alert(1)>')).expect(400);
     await ana.post('/api/uploads').set('Content-Type', 'image/png').send(Buffer.alloc(3 * 1024 * 1024)).expect(413);
     await request(app).post('/api/uploads').set('Content-Type', 'image/png').send(png).expect(401);

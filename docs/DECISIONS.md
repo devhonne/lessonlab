@@ -18,6 +18,7 @@ Why the project is built this way, and what else was considered.
 | Up and down buttons for ordering questions | Dragging | They work the same with touch, mouse, keyboard and a screen reader. |
 | No Zod in the browser | Share all validation | The browser uses the small rules in `shared/blocks.js`. The server always validates with Zod, and leaving it out keeps the pages smaller. |
 | GitHub Pages demo runs in the browser | A hosted server | It is free and always on. It reuses the server's scoring code, but results cannot be shared between devices. |
+| Uploaded images stored in PostgreSQL | A folder on the server | Free hosts wipe their disk on restart. Images are small and limited to 50 for each teacher. File storage would suit a larger product better. |
 | Scripts call Node files directly | Short command names | npm's Windows shortcuts fail when a folder name contains `&`. |
 
 ## Confusion score

@@ -8,11 +8,11 @@ import { checkOrigin } from './middleware/auth.js';
 import { authRoutes } from './routes/auth.js';
 import { lessonRoutes } from './routes/lessons.js';
 import { studentRoutes } from './routes/students.js';
-import { uploadRoutes } from './routes/uploads.js';
+import { imageRoutes, uploadRoutes } from './routes/uploads.js';
 
 export function createApp({ db, config }) {
   const app = express();
-  if (config.production) app.set('trust proxy', 1);
+  if (config.production) app.set('trust proxy', config.trustProxy ?? 1);
 
   const limit = (max, minutes) => (config.rateLimits
     ? rateLimit({
@@ -68,7 +68,7 @@ export function createApp({ db, config }) {
   api.use((_req, _res, next) => next(notFound()));
   app.use('/api', api);
 
-  app.use('/uploads', express.static(path.join(config.dataDir, 'uploads'), { immutable: true, maxAge: '1y', index: false }));
+  app.use('/uploads', imageRoutes(context));
   app.get('/join/:code', (req, res) => res.redirect(`/learn.html?code=${encodeURIComponent(req.params.code)}`));
 
   const dist = path.join(root, 'dist');
