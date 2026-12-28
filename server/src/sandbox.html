@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Code sandbox</title>
+<script>
+  // Runs inside an iframe with no access to the main site. The code runs in a
+  // worker so an endless loop can be stopped without freezing the page.
+  const LIMIT = 2000;
+
+  function runInWorker(code, tests) {
+    const source = `
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      onmessage = ({ data }) => {
+        try {
+          const results = new Function(data.code + '\\n;return [' +
+            data.tests.map((t) => '() => (' + t.call + ')').join(',') + '];')()
+            .map((run, i) => {
+              try {
+                const value = run();
+                return { pass: same(value, JSON.parse(data.tests[i].expected)), got: String(JSON.stringify(value)) };
+              } catch (error) { return { pass: false, got: String(error) }; }
+            });
+          postMessage({ results });
+        } catch (error) { postMessage({ error: String(error) }); }
+      };`;
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+      const worker = new Worker(url);
+      const finish = (result) => {
+        clearTimeout(timer);
+        worker.terminate();
+        URL.revokeObjectURL(url);
+        resolve(result);
+      };
+      const timer = setTimeout(() => finish({ error: 'Your code took too long. Check for an endless loop.' }), LIMIT);
+      worker.onmessage = (event) => finish(event.data);
+      worker.onerror = (event) => finish({ error: event.message || 'Your code could not run.' });
+      worker.postMessage({ code, tests });
+    });
+  }
+
+  addEventListener('message', async (event) => {
+    if (event.source !== parent || typeof event.data?.code !== 'string') return;
+    const { id, code, tests } = event.data;
+    parent.postMessage({ id, ...await runInWorker(code, tests) }, '*');
+  });
+</script>
