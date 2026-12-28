@@ -91,7 +91,7 @@ PostgreSQL is optional. Without it, the app uses PGlite and stores its data in `
 ### 1. Get the code and install
 
 ```bash
-git clone <repository-url> LessonLab
+git clone https://github.com/devhonne/lessonlab.git LessonLab
 cd LessonLab
 npm install
 ```
