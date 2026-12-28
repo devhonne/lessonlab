@@ -1,0 +1,11 @@
+.home { display: grid; }
+.home-hero { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem); display: grid; gap: 1.5rem; justify-items: start; }
+.home-hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); max-width: 15ch; letter-spacing: -0.035em; line-height: 0.98; }
+.home-map { background: var(--design); --subject: var(--paper); padding: clamp(1.5rem, 4vw, 3rem); }
+.home-map-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.home-map .ruler-tick { background: var(--ink); }
+.home-reading { margin-top: 1.25rem; font: 420 clamp(1.25rem, 3vw, 1.8rem)/1.25 var(--font-display); min-height: 2.5em; }
+.home-join { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); }
+.join-form label { font-weight: 550; }
+.join-form input { width: 9rem; text-transform: uppercase; letter-spacing: 0.12em; }
+@media (max-width: 640px) { .home-join { grid-template-columns: 1fr; } }
