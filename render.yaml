@@ -1,0 +1,25 @@
+# Free web service on Render. The database is a separate Neon project,
+# because Render's own free database is deleted after about a month.
+services:
+  - type: web
+    name: lessonlab
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build && npm run db:seed
+    startCommand: npm start
+    healthCheckPath: /icon.svg
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: TRUST_PROXY
+        value: "3"
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_EMAIL
+        value: demo@lessonlab.test
+      - key: DEMO_PASSWORD
+        sync: false

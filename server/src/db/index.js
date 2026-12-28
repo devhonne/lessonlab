@@ -11,6 +11,9 @@ export async function openDb({ url, dataDir } = {}) {
 async function openPostgres(url) {
   const { default: pg } = await import('pg');
   const pool = new pg.Pool({ connectionString: url });
+  // Hosted databases close idle connections. The pool opens a new one when
+  // needed, but without this listener the whole server would stop.
+  pool.on('error', (error) => console.error('Idle database connection closed:', error.message));
   return {
     query: (sql, params) => pool.query(sql, params),
     exec: (sql) => pool.query(sql),

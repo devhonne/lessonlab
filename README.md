@@ -153,7 +153,17 @@ Stop the server before running a `db:` command with the built-in database, becau
 
 **Using PostgreSQL:** set `DATABASE_URL` in `.env`, for example `postgres://user:password@localhost:5432/lessonlab`.
 
-**Putting it online:** set `NODE_ENV=production`, `DATABASE_URL` and `APP_ORIGIN` (the full `https://` address). Uploaded images are stored in `data/uploads`, so that folder needs permanent storage.
+### Putting it online
+
+[`render.yaml`](render.yaml) sets up a free server on [Render](https://render.com/), with a free PostgreSQL database from [Neon](https://neon.com/).
+
+1. Create a Neon project in the Singapore region and copy its connection string.
+2. Open the [Render setup page](https://render.com/deploy?repo=https://github.com/devhonne/lessonlab) and sign in.
+3. Paste the connection string as `DATABASE_URL`, choose a `DEMO_PASSWORD`, and deploy.
+
+The build creates the tables and adds the sample lessons. A free Render server sleeps after 15 minutes without visitors, so the first page can take about a minute to open.
+
+On another host, set `NODE_ENV=production`, `DATABASE_URL`, `APP_ORIGIN` (the full `https://` address) and `TRUST_PROXY` (how many proxies are in front of the app).
 
 ---
 
@@ -181,6 +191,7 @@ LessonLab/
 │       └── db/            tables, connection, sample data
 ├── shared/                block rules used by browser and server
 ├── tests/                 unit, API and browser tests
+├── render.yaml            hosting setup
 └── docs/
 ```
 
@@ -192,7 +203,7 @@ LessonLab/
 |---|---|
 | `dist/` | The built pages |
 | `dist-demo/` | The GitHub Pages version |
-| `data/` | The local database and uploaded images |
+| `data/` | The local database, including uploaded images |
 | `test-results/` | Screenshots and details from browser tests |
 
 None of these are committed.
